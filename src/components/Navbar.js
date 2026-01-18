@@ -10,7 +10,6 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // --- লজিক (অপরিবর্তিত) ---
   useEffect(() => {
     const checkLogin = () => {
       const session = document.cookie.includes("user_session=true");

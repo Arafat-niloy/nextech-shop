@@ -47,7 +47,6 @@ export default function Home() {
       
       {/* 1. Hero Section */}
       <section className="relative bg-slate-900 text-white pt-32 pb-24 overflow-hidden rounded-b-[4rem] shadow-2xl">
-        {/* Background Blobs Animation */}
         <motion.div 
           animate={{ scale: [1, 1.2, 1], rotate: [0, 10, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -80,7 +79,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Trusted Brands (Logos) - Staggered Fade In */}
+      {/* 2. Trusted Brands (Logos) */}
       <section className="py-12 bg-white border-b border-gray-100">
         <div className="container mx-auto px-6">
           <p className="text-center text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-8">Trusted by Global Leaders</p>
@@ -104,7 +103,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Featured Categories - Zoom & Slide Effect */}
+      {/* 3. Featured Categories  */}
       <section className="py-20 container mx-auto px-6">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="flex justify-between items-end mb-10">
            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Shop by Category</h2>
@@ -133,7 +132,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* 4. Featured Products - Grid Animation */}
+      {/* 4. Featured Products  */}
       <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-12">
@@ -245,7 +244,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. Customer Reviews / Testimonials - UPDATED SECTION */}
+      {/* 7. Customer Reviews */}
       <section className="py-24 bg-slate-50 border-t border-slate-200 overflow-hidden">
         <div className="container mx-auto px-6">
             <motion.div 
@@ -271,21 +270,21 @@ export default function Home() {
                     name: "Zabir Khan", 
                     role: "Verified Buyer", 
                     initial: "ZK", 
-                    colorClass: "bg-blue-500", // Fixed: Direct class
+                    colorClass: "bg-blue-500", 
                     text: "The delivery was super fast! I got my MacBook Pro within 24 hours in perfect condition. Highly recommended." 
                   },
                   { 
                     name: "Zalish", 
                     role: "Gamer & Designer", 
                     initial: "Z", 
-                    colorClass: "bg-purple-500", // Fixed: Direct class
+                    colorClass: "bg-purple-500", 
                     text: "Authentic products and great customer support. They helped me choose the right gaming laptop for my budget." 
                   },
                   { 
                     name: "Rahim Khan", 
                     role: "Tech Reviewer", 
                     initial: "RK", 
-                    colorClass: "bg-yellow-500", // Fixed: Direct class (Solves the issue)
+                    colorClass: "bg-yellow-500", 
                     text: "Best prices in the market. I compared with other shops, but NexTech offered the best deal with warranty." 
                   }
                 ].map((review, i) => (

@@ -1,21 +1,19 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation'; // Server Component এর params এর বদলে এটি ব্যবহার করুন
+import { useParams } from 'next/navigation'; 
 import Link from 'next/link';
 
 export default function ItemDetails() {
-  const params = useParams(); // URL থেকে ID নেওয়া
+  const params = useParams(); 
   const { id } = params;
 
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // API থেকে সব ডাটা আনছি যাতে লেটেস্ট আপডেট পাই
     fetch('/api/items')
       .then((res) => res.json())
       .then((data) => {
-        // ID দিয়ে নির্দিষ্ট প্রোডাক্ট খোঁজা হচ্ছে
         const foundItem = data.find((i) => i.id == id);
         setItem(foundItem);
         setLoading(false);
@@ -26,7 +24,6 @@ export default function ItemDetails() {
       });
   }, [id]);
 
-  // ১. লোডিং স্টেট
   if (loading) {
     return (
       <div className="min-h-screen flex justify-center items-center bg-gray-50">
@@ -35,7 +32,6 @@ export default function ItemDetails() {
     );
   }
 
-  // ২. যদি প্রোডাক্ট না পাওয়া যায় (Error State)
   if (!item) {
     return (
       <div className="min-h-screen flex flex-col justify-center items-center bg-gray-50 text-center px-4">
@@ -48,7 +44,6 @@ export default function ItemDetails() {
     );
   }
 
-  // ৩. প্রোডাক্ট পাওয়া গেলে (Main UI)
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="container mx-auto px-6">
@@ -83,7 +78,6 @@ export default function ItemDetails() {
               
               {/* Category & Rating */}
               <div className="flex items-center gap-4 mb-4">
-                {/* ক্যাটাগরি ডাইনামিক করা হলো */}
                 <span className="text-blue-600 text-sm font-bold uppercase tracking-wider">
                     {item.category || 'Official Tech'}
                 </span>

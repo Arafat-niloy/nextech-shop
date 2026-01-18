@@ -3,7 +3,6 @@ import { Toaster } from 'react-hot-toast';
 import Navbar from '@/components/Navbar';
 import Link from 'next/link';
 
-// 1. Social Icons Imports (X আইকনটি fa6 থেকে আনা হয়েছে)
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6'; 
 
@@ -26,7 +25,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
 
-        {/* Modern Footer */}
+        {/*  Footer */}
         <footer className="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800 mt-auto">
           <div className="container mx-auto px-6">
             
@@ -48,7 +47,7 @@ export default function RootLayout({ children }) {
               </div>
             </div>
 
-            {/* Middle Section: Links Grid */}
+            {/* Middle Section:  */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
               
               {/* Col 1: Brand Info */}
@@ -60,7 +59,7 @@ export default function RootLayout({ children }) {
                   Your premium destination for cutting-edge electronics. We bring the future of technology directly to your doorstep with authentic products and warranty.
                 </p>
                 
-                {/* 2. Social Icons Updated with X Icon */}
+                {/* 2. Social Icons  */}
                 <div className="flex gap-4 pt-2">
                   {/* Facebook */}
                   <a href="#" className="bg-slate-900 w-10 h-10 flex items-center justify-center rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300 border border-slate-800 group">

@@ -3,16 +3,14 @@ import { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
-// মেইন লজিক কম্পোনেন্ট
 function ProductList() {
   const searchParams = useSearchParams();
-  const searchQuery = searchParams.get('search') || ''; // URL থেকে সার্চ কিওয়ার্ড নেওয়া
+  const searchQuery = searchParams.get('search') || ''; 
 
   const [items, setItems] = useState([]);
   const [filteredItems, setFilteredItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // ১. API থেকে ডাটা আনা
   useEffect(() => {
     fetch('/api/items')
       .then((res) => res.json())
@@ -26,26 +24,20 @@ function ProductList() {
       });
   }, []);
 
-  // ২. ফিল্টারিং লজিক (Search Query চেঞ্জ হলে কল হবে)
   useEffect(() => {
     if (items.length > 0) {
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
         
         const filtered = items.filter((item) => {
-          // নাম চেক
           const nameMatch = item.name.toLowerCase().includes(query);
-          // ডেসক্রিপশন চেক
           const descMatch = item.description?.toLowerCase().includes(query);
-          // ক্যাটাগরি চেক (✅ New Logic)
           const catMatch = item.category?.toLowerCase().includes(query);
 
-          // যেকোনো একটার সাথে মিললেই হবে
           return nameMatch || descMatch || catMatch; 
         });
         setFilteredItems(filtered);
       } else {
-        // সার্চ না থাকলে সব আইটেম দেখাবে
         setFilteredItems(items);
       }
     }
@@ -148,7 +140,6 @@ function ProductList() {
   );
 }
 
-// Suspense Wrapper (Next.js client search requirement)
 export default function ItemsPage() {
   return (
     <Suspense fallback={<div className="text-center py-20">Loading products...</div>}>

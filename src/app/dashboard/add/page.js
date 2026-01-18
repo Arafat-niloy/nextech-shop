@@ -7,10 +7,9 @@ export default function AddItemPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   
-  // ফর্ম ডাটা স্টেট (category সহ)
   const [formData, setFormData] = useState({
     name: '',
-    category: '', // ✅ Category state added
+    category: '', 
     price: '',
     description: '',
     image: '',
@@ -25,7 +24,6 @@ export default function AddItemPage() {
     }
   }, [router]);
 
-  // ফর্ম সাবমিট হ্যান্ডলার
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -74,7 +72,7 @@ export default function AddItemPage() {
             />
           </div>
 
-          {/* Category Dropdown (✅ Added) */}
+          {/* Category Dropdown  */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">Category</label>
             <select
